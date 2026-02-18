@@ -1,0 +1,41 @@
+<div class="container">
+
+  <h1>📰 Blog Angular</h1>
+
+  <div class="formulario">
+    <h2>Nueva publicación</h2>
+
+    <input type="text" placeholder="Título"
+      [(ngModel)]="nuevaNoticia.titulo">
+
+    <input type="text" placeholder="URL Imagen"
+      [(ngModel)]="nuevaNoticia.imagen">
+
+    <textarea placeholder="Texto"
+      [(ngModel)]="nuevaNoticia.texto"></textarea>
+
+    <input type="date"
+      [(ngModel)]="nuevaNoticia.fecha">
+
+    <button (click)="agregarNoticia()">
+      Publicar
+    </button>
+
+    <p class="error" *ngIf="error">
+      {{ error }}
+    </p>
+  </div>
+
+  <div class="listado">
+    <h2>Noticias</h2>
+
+    <div class="card" *ngFor="let noticia of noticias">
+      <h3>{{ noticia.titulo }}</h3>
+      <img [src]="noticia.imagen" alt="">
+      <p>{{ noticia.texto }}</p>
+      <small>{{ noticia.fecha }}</small>
+    </div>
+
+  </div>
+
+</div>
